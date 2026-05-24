@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>德国古典舞蹈协会 | Vereinigung für Klassischen Tanz in Deutschland</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Playfair Display (Serif) & Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for classic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            50: '#fdf3f5',
+                            100: '#fbe7ea',
+                            200: '#f7d3d9',
+                            300: '#eeafba',
+                            400: '#e18092',
+                            500: '#cf546d',
+                            600: '#b83853',
+                            700: '#9b2940',
+                            800: '#5c1322', // Main Deep Burgundy
+                            900: '#400a14',
+                            950: '#27030a',
+                        },
+                        gold: {
+                            100: '#f9f3e4',
+                            200: '#f0e2be',
+                            300: '#e5cd93',
+                            400: '#d7b364',
+                            500: '#c5953b', // Main Classic Gold
+                            600: '#a77a2d',
+                            700: '#845d22',
+                            800: '#64441b',
+                            900: '#4c3317',
+                        },
+                        ivory: {
+                            50: '#fdfdfb',
+                            100: '#faf8f2', // Elegant background
+                            200: '#f4ebd8',
+                            300: '#ebd7b5',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth scroll and classical design elements */
+        html {
+            scroll-behavior: smooth;
+        }
+        .classical-border {
+            border: 1px solid rgba(197, 149, 59, 0.3);
+            position: relative;
+        }
+        .classical-border::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            right: 4px;
+            bottom: 4px;
+            border: 1px solid rgba(197, 149, 59, 0.15);
+            pointer-events: none;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #d7b364 0%, #c5953b 50%, #845d22 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-ivory-100 text-stone-800 font-sans selection:bg-burgundy-800 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-burgundy-900 text-ivory-100 border-b border-gold-500/20 backdrop-blur-md bg-opacity-95 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Association Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="h-12 w-12 rounded-full border border-gold-400 flex items-center justify-center bg-burgundy-800 text-gold-400">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-gold-400" id="brand-title">德国古典舞蹈协会</h1>
+                        <p class="text-[9px] tracking-widest text-stone-400 font-serif" id="brand-subtitle">DEUTSCHER KLASSISCHER TANZVERBAND</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center font-serif text-sm tracking-wide">
+                    <a href="#hero" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navHome">首页</a>
+                    <a href="#about" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navAbout">关于协会</a>
+                    <a href="#gallery" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navGallery">照片橱窗</a>
+                    <a href="#events" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navEvents">演出项目</a>
+                    <a href="#join" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navJoin">加入我们</a>
+                </div>
+
+                <!-- Actions: Language & Contact -->
+                <div class="flex items-center space-x-4">
+                    <!-- Language Switcher -->
+                    <div class="inline-flex rounded-full bg-burgundy-950 p-1 border border-gold-500/30 text-xs">
+                        <button onclick="switchLanguage('zh')" id="lang-btn-zh" class="px-3 py-1 rounded-full font-bold transition-all duration-300 bg-gold-500 text-burgundy-950">中文</button>
+                        <button onclick="switchLanguage('de')" id="lang-btn-de" class="px-3 py-1 rounded-full font-bold transition-all duration-300 text-stone-400 hover:text-white">DE</button>
+                    </div>
+                    
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-gold-400 hover:text-gold-300 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Drawer) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-burgundy-950 border-t border-gold-500/20 px-4 py-4 space-y-3 font-serif">
+            <a href="#hero" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navHome" onclick="toggleMobileMenu()">首页</a>
+            <a href="#about" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navAbout" onclick="toggleMobileMenu()">关于协会</a>
+            <a href="#gallery" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navGallery" onclick="toggleMobileMenu()">照片橱窗</a>
+            <a href="#events" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navEvents" onclick="toggleMobileMenu()">演出项目</a>
+            <a href="#join" class="block text-ivory-100 hover:text-gold-400 py-2" data-i18n="navJoin" onclick="toggleMobileMenu()">加入我们</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-burgundy-950 text-ivory-100">
+        <!-- Background Imagery / Vignette -->
+        <div class="absolute inset-0 z-0 opacity-40">
+            <!-- Classical ballet staging background placeholder -->
+            <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=1920" alt="Classical Theater Stage" class="w-full h-full object-cover filter brightness-50 contrast-125">
+            <div class="absolute inset-0 bg-gradient-to-t from-burgundy-950 via-burgundy-950/70 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-burgundy-950/90 via-transparent to-burgundy-950/90"></div>
+        </div>
+
+        <!-- Classical Arch Frame -->
+        <div class="absolute inset-8 border border-gold-500/20 pointer-events-none z-10 flex items-center justify-center">
+            <div class="absolute top-4 left-4 border-t-2 border-l-2 border-gold-400 w-8 h-8"></div>
+            <div class="absolute top-4 right-4 border-t-2 border-r-2 border-gold-400 w-8 h-8"></div>
+            <div class="absolute bottom-4 left-4 border-b-2 border-l-2 border-gold-400 w-8 h-8"></div>
+            <div class="absolute bottom-4 right-4 border-b-2 border-r-2 border-gold-400 w-8 h-8"></div>
+        </div>
+
+        <!-- Main Hero Content -->
+        <div class="relative z-20 max-w-5xl mx-auto text-center px-6 py-20 flex flex-col items-center">
+            <!-- Fine Emblem -->
+            <div class="mb-6 opacity-80 animate-pulse">
+                <span class="text-gold-400 tracking-widest text-xs uppercase" data-i18n="heroSubtitle">古典艺术 • 德意志殿堂</span>
+                <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-wide leading-tight mb-6" id="hero-title">
+                舞动古典之美<br><span class="gold-gradient-text">承传世纪优雅</span>
+            </h2>
+            
+            <p class="max-w-2xl text-stone-300 text-sm sm:text-base md:text-lg mb-10 leading-relaxed font-light" id="hero-desc">
+                我们致力于在德意志这片充满音乐与哲学积淀的土地上，保护、传承和弘扬古典舞蹈与芭蕾舞艺术。通过顶尖的艺术指导与舞台呈现，将优雅注入每一个灵魂。
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="#gallery" class="px-8 py-3.5 bg-gold-500 hover:bg-gold-600 text-burgundy-950 font-serif font-bold text-sm tracking-wider rounded-none shadow-xl transition-all duration-300 uppercase transform hover:-translate-y-0.5" data-i18n="heroBtnGallery">
+                    浏览照片橱窗
+                </a>
+                <a href="#join" class="px-8 py-3.5 border border-gold-400/50 hover:border-gold-400 text-gold-400 hover:text-white bg-transparent font-serif font-bold text-sm tracking-wider rounded-none transition-all duration-300 uppercase transform hover:-translate-y-0.5" data-i18n="heroBtnJoin">
+                    加入申请
+                </a>
+            </div>
+        </div>
+
+        <!-- Floating Scroll Indicator -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-20 text-center animate-bounce">
+            <span class="text-[10px] tracking-widest text-stone-400 uppercase font-serif" data-i18n="scrollDown">向下滚动</span>
+            <i class="fa-solid fa-chevron-down block text-gold-400 text-xs mt-1"></i>
+        </div>
+    </section>
+
+    <!-- About Section (Intro / Mission) -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Elegant Image Side with double frame -->
+            <div class="lg:col-span-5 relative group">
+                <div class="absolute -inset-2 border-2 border-gold-400/30 translate-x-3 translate-y-3 transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1"></div>
+                <div class="relative z-10 classical-border overflow-hidden bg-burgundy-900">
+                    <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=800" alt="Classical Ballet Dancer Pose" class="w-full h-[500px] object-cover filter grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
+                </div>
+            </div>
+
+            <!-- Content Side -->
+            <div class="lg:col-span-7 lg:pl-8">
+                <div class="mb-4">
+                    <span class="text-gold-600 font-serif tracking-widest uppercase text-xs" data-i18n="aboutLabel">传承 • 优雅 • 卓越</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-800 mt-2" data-i18n="aboutTitle">关于德国古典舞蹈协会</h3>
+                    <div class="w-20 h-1 bg-gold-500 mt-4"></div>
+                </div>
+
+                <div class="space-y-6 text-stone-600 leading-relaxed font-light text-sm sm:text-base">
+                    <p id="about-p1">
+                        德国古典舞蹈协会（Deutscher Klassischer Tanzverband）总部位于汉诺威，是一个凝聚顶尖编舞家、功勋舞者和学术研究者的国家级艺术团体。我们视古典舞为连接过去、现在与未来的崇高纽带，致力于为全德乃至全球的艺术爱好者建立一座通往殿堂级舞蹈艺术的桥梁。
+                    </p>
+                    <p id="about-p2">
+                        在这里，巴洛克宫廷舞蹈的华丽仪式、浪漫主义芭蕾的轻盈超凡以及古典交响舞剧的恢弘磅礴均能得到最纯正的原貌重现与极具时代创意的复兴。我们不仅在剧院中上演璀璨剧目，更定期举办国际研讨会、大师班、以及中欧艺术互访项目。
+                    </p>
+                </div>
+
+                <!-- Stats / Pillars -->
+                <div class="grid grid-cols-3 gap-6 mt-8 pt-8 border-t border-stone-200 text-center">
+                    <div>
+                        <span class="block font-serif text-3xl font-bold text-burgundy-800">1998</span>
+                        <span class="text-xs text-stone-500 font-serif" data-i18n="statEst">创立年份</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl font-bold text-burgundy-800">45+</span>
+                        <span class="text-xs text-stone-500 font-serif" data-i18n="statProductions">年度演出</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl font-bold text-burgundy-800">200+</span>
+                        <span class="text-xs text-stone-500 font-serif" data-i18n="statDancers">注册名伶</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Classical Photo Showcase / Gallery (橱窗) -->
+    <section id="gallery" class="py-24 bg-stone-900 text-ivory-100 relative">
+        <!-- Overlay Ornaments -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-stone-800/50 via-stone-950 to-stone-950 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Title -->
+            <div class="text-center mb-12">
+                <span class="text-gold-400 font-serif tracking-widest uppercase text-xs" data-i18n="gallerySubtitle">凝固优雅的时光</span>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="galleryTitle">艺术影像橱窗</h3>
+                <div class="w-24 h-[1px] bg-gold-400 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Filter Categories -->
+            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12 font-serif text-xs sm:text-sm tracking-wider">
+                <button onclick="filterGallery('all')" id="filter-all" class="px-5 py-2 border border-gold-400 text-gold-400 bg-gold-400/10 transition-all duration-300">
+                    <span data-i18n="filterAll">全部摄影</span>
+                </button>
+                <button onclick="filterGallery('ballet')" id="filter-ballet" class="px-5 py-2 border border-stone-700 hover:border-gold-400 hover:text-gold-400 transition-all duration-300 text-stone-400">
+                    <span data-i18n="filterBallet">古典芭蕾</span>
+                </button>
+                <button onclick="filterGallery('historic')" id="filter-historic" class="px-5 py-2 border border-stone-700 hover:border-gold-400 hover:text-gold-400 transition-all duration-300 text-stone-400">
+                    <span data-i18n="filterHistoric">历史宫廷舞</span>
+                </button>
+                <button onclick="filterGallery('backstage')" id="filter-backstage" class="px-5 py-2 border border-stone-700 hover:border-gold-400 hover:text-gold-400 transition-all duration-300 text-stone-400">
+                    <span data-i18n="filterBackstage">幕后风采</span>
+                </button>
+            </div>
+
+            <!-- Photo Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-grid">
+                
+                <!-- Card 1 (Ballet) -->
+                <div class="gallery-item group relative cursor-pointer" data-category="ballet" onclick="openLightbox(0)">
+                    <div class="overflow-hidden classical-border bg-stone-950">
+                        <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&q=80&w=800" alt="Giselle Rehearsal" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-90 group-hover:brightness-100">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 text-left opacity-90 group-hover:opacity-100 transition-opacity">
+                        <span class="text-gold-400 text-[10px] tracking-widest font-serif uppercase" data-i18n="tagBallet">古典芭蕾</span>
+                        <h4 class="font-serif text-lg text-white mt-1 group-hover:text-gold-300 transition-colors" data-i18n="pic1Title">《吉赛尔》首演排练</h4>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Historic) -->
+                <div class="gallery-item group relative cursor-pointer" data-category="historic" onclick="openLightbox(1)">
+                    <div class="overflow-hidden classical-border bg-stone-950">
+                        <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=800" alt="Palace Baroque Dance" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-90 group-hover:brightness-100">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 text-left opacity-90 group-hover:opacity-100 transition-opacity">
+                        <span class="text-gold-400 text-[10px] tracking-widest font-serif uppercase" data-i18n="tagHistoric">历史宫廷舞</span>
+                        <h4 class="font-serif text-lg text-white mt-1 group-hover:text-gold-300 transition-colors" data-i18n="pic2Title">凡尔赛之夜：巴洛克假面舞</h4>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Backstage) -->
+                <div class="gallery-item group relative cursor-pointer" data-category="backstage" onclick="openLightbox(2)">
+                    <div class="overflow-hidden classical-border bg-stone-950">
+                        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=800" alt="Backstage preparations" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-90 group-hover:brightness-100">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 text-left opacity-90 group-hover:opacity-100 transition-opacity">
+                        <span class="text-gold-400 text-[10px] tracking-widest font-serif uppercase" data-i18n="tagBackstage">幕后风采</span>
+                        <h4 class="font-serif text-lg text-white mt-1 group-hover:text-gold-300 transition-colors" data-i18n="pic3Title">后台瞬间：整理足尖鞋的少女</h4>
+                    </div>
+                </div>
+
+                <!-- Card 4 (Ballet) -->
+                <div class="gallery-item group relative cursor-pointer" data-category="ballet" onclick="openLightbox(3)">
+                    <div class="overflow-hidden classical-border bg-stone-950">
+                        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=800" alt="Swan Lake performance" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-90 group-hover:brightness-100">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 text-left opacity-90 group-hover:opacity-100 transition-opacity">
+                        <span class="text-gold-400 text-[10px] tracking-widest font-serif uppercase" data-i18n="tagBallet">古典芭蕾</span>
+                        <h4 class="font-serif text-lg text-white mt-1 group-hover:text-gold-300 transition-colors" data-i18n="pic4Title">天鹅之死：极简与张力</h4>
+                    </div>
+                </div>
+
+                <!-- Card 5 (Historic) -->
+                <div class="gallery-item group relative cursor-pointer" data-category="historic" onclick="openLightbox(4)">
+                    <div class="overflow-hidden classical-border bg-stone-950">
+                        <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&q=80&w=800" alt="XVIII Century Palace Dance" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-90 group-hover:brightness-100">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 text-left opacity-90 group-hover:opacity-100 transition-opacity">
+                        <span class="text-gold-400 text-[10px] tracking-widest font-serif uppercase" data-i18n="tagHistoric">历史宫廷舞</span>
+                        <h4 class="font-serif text-lg text-white mt-1 group-hover:text-gold-300 transition-colors" data-i18n="pic5Title">德累斯顿宫廷群舞复演</h4>
+                    </div>
+                </div>
+
+                <!-- Card 6 (Backstage) -->
+                <div class="gallery-item group relative cursor-pointer" data-category="backstage" onclick="openLightbox(5)">
+                    <div class="overflow-hidden classical-border bg-stone-950">
+                        <img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&q=80&w=800" alt="Dancers waiting in corridor" class="w-full h-80 object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out filter brightness-90 group-hover:brightness-100">
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black/60 to-transparent p-5 text-left opacity-90 group-hover:opacity-100 transition-opacity">
+                        <span class="text-gold-400 text-[10px] tracking-widest font-serif uppercase" data-i18n="tagBackstage">幕后风采</span>
+                        <h4 class="font-serif text-lg text-white mt-1 group-hover:text-gold-300 transition-colors" data-i18n="pic6Title">微光走廊：临上场前的祈祷</h4>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Classical Events / Masters Section -->
+    <section id="events" class="py-24 bg-ivory-50 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-burgundy-700 font-serif tracking-widest uppercase text-xs" data-i18n="eventsSubtitle">舞台与学术经典</span>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-800 mt-2" data-i18n="eventsTitle">近期演出与大师班</h3>
+                <div class="w-20 h-[1.5px] bg-gold-500 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Event 1 -->
+                <div class="flex flex-col sm:flex-row bg-white border border-stone-200/60 shadow-md overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="sm:w-2/5 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=600" alt="Sleeping beauty gala" class="w-full h-full object-cover min-h-[220px] group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-serif text-gold-600 bg-gold-100 px-2 py-1 uppercase tracking-wide inline-block" data-i18n="galaTag">全德巡演</span>
+                            <h4 class="font-serif text-xl font-bold text-burgundy-900 mt-2 hover:text-gold-500 transition-colors" data-i18n="event1Title">《睡美人》古典复现巡回歌剧</h4>
+                            <p class="text-xs text-stone-500 mt-1"><i class="fa-regular fa-clock mr-1"></i> <span data-i18n="event1Time">2026年9月15 - 10月20日</span></p>
+                            <p class="text-stone-600 font-light text-xs sm:text-sm mt-3" data-i18n="event1Desc">在汉诺威、柏林和慕尼黑等主流大剧院巡回演出。由皇家芭蕾舞团首席舞者领衔，搭配历史悠久的乐团交响伴奏，还原浪漫主义时期的戏剧美学高度。</p>
+                        </div>
+                        <a href="#join" class="text-xs font-serif font-bold text-burgundy-800 hover:text-gold-500 mt-4 inline-flex items-center group-hover:translate-x-1 transition-transform" data-i18n="bookBtn">立即订票 / 预留 <i class="fa-solid fa-arrow-right-long ml-2 text-[10px]"></i></a>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="flex flex-col sm:flex-row bg-white border border-stone-200/60 shadow-md overflow-hidden group hover:shadow-xl transition-all duration-300">
+                    <div class="sm:w-2/5 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=600" alt="Masterclass ballet" class="w-full h-full object-cover min-h-[220px] group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-serif text-gold-600 bg-gold-100 px-2 py-1 uppercase tracking-wide inline-block" data-i18n="masterTag">学术活动</span>
+                            <h4 class="font-serif text-xl font-bold text-burgundy-900 mt-2 hover:text-gold-500 transition-colors" data-i18n="event2Title">中德双边：巴洛克肢体律动大师班</h4>
+                            <p class="text-xs text-stone-500 mt-1"><i class="fa-regular fa-clock mr-1"></i> <span data-i18n="event2Time">2026年11月5 - 8日</span></p>
+                            <p class="text-stone-600 font-light text-xs sm:text-sm mt-3" data-i18n="event2Desc">特邀多名欧洲知名古典编舞家及国内客座艺术家，亲临指导古典身体美学。名额极为有限，面向专业舞校学子及古典舞蹈高阶爱好者。</p>
+                        </div>
+                        <a href="#join" class="text-xs font-serif font-bold text-burgundy-800 hover:text-gold-500 mt-4 inline-flex items-center group-hover:translate-x-1 transition-transform" data-i18n="applyBtn">在线申请 / 审核 <i class="fa-solid fa-arrow-right-long ml-2 text-[10px]"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us (Contact Form) Section -->
+    <section id="join" class="py-24 px-4 sm:px-6 lg:px-8 bg-burgundy-950 text-ivory-100 relative">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=1920" alt="Classical Ballroom Backdrop" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="max-w-4xl mx-auto relative z-10 classical-border p-8 sm:p-12 md:p-16 bg-burgundy-900/90 shadow-2xl">
+            <div class="text-center mb-10">
+                <span class="text-gold-400 font-serif tracking-widest uppercase text-xs" data-i18n="joinSubtitle">共享古典舞殿堂荣耀</span>
+                <h3 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="joinTitle">加入我们或获取演出资讯</h3>
+                <div class="w-20 h-[1px] bg-gold-400 mx-auto mt-4"></div>
+            </div>
+
+            <!-- Online Application Form -->
+            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6 text-sm font-sans">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gold-300 font-serif text-xs uppercase tracking-wider mb-2" data-i18n="formName">姓名 / Name</label>
+                        <input type="text" required class="w-full bg-burgundy-950 border border-gold-500/30 text-ivory-100 px-4 py-3 focus:outline-none focus:border-gold-400 transition-colors" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-gold-300 font-serif text-xs uppercase tracking-wider mb-2" data-i18n="formEmail">邮箱 / E-Mail</label>
+                        <input type="email" required class="w-full bg-burgundy-950 border border-gold-500/30 text-ivory-100 px-4 py-3 focus:outline-none focus:border-gold-400 transition-colors" placeholder="example@mail.com">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-gold-300 font-serif text-xs uppercase tracking-wider mb-2" data-i18n="formPurpose">申请意向 / Purpose</label>
+                        <select class="w-full bg-burgundy-950 border border-gold-500/30 text-ivory-100 px-4 py-3 focus:outline-none focus:border-gold-400 transition-colors">
+                            <option value="member" data-i18n="formOpt1">申请协会注册会员 / Verein-Beitritt</option>
+                            <option value="ticket" data-i18n="formOpt2">《睡美人》预定购票 / Ticket-Buchung</option>
+                            <option value="master" data-i18n="formOpt3">学术大师班报名 / Masterclass-Anmeldung</option>
+                            <option value="other" data-i18n="formOpt4">商务与国际交流合作 / Kooperation</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-gold-300 font-serif text-xs uppercase tracking-wider mb-2" data-i18n="formPhone">电话 / Tel (Optional)</label>
+                        <input type="text" class="w-full bg-burgundy-950 border border-gold-500/30 text-ivory-100 px-4 py-3 focus:outline-none focus:border-gold-400 transition-colors" placeholder="+49 123 456789">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-gold-300 font-serif text-xs uppercase tracking-wider mb-2" data-i18n="formMessage">留言 / Nachricht</label>
+                    <textarea rows="4" class="w-full bg-burgundy-950 border border-gold-500/30 text-ivory-100 px-4 py-3 focus:outline-none focus:border-gold-400 transition-colors" placeholder="Ihre Nachricht..."></textarea>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button type="submit" class="w-full sm:w-auto px-12 py-4 bg-gold-500 hover:bg-gold-600 text-burgundy-950 font-serif font-bold text-sm tracking-widest uppercase transition-all duration-300 shadow-xl">
+                        <span data-i18n="formSubmit">递交申请 / ABSENDEN</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Photo Lightbox Modal (For showcase view) -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
+        <!-- Close Button -->
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-stone-400 hover:text-white text-3xl focus:outline-none">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Container for image & caption -->
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <div class="relative max-h-[70vh] w-full flex justify-center">
+                <!-- Navigation Arrows -->
+                <button onclick="prevImage()" class="absolute left-2 sm:-left-12 top-1/2 -translate-y-1/2 text-stone-400 hover:text-gold-400 text-3xl focus:outline-none px-4 py-2 bg-black/40 sm:bg-transparent rounded-full">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button onclick="nextImage()" class="absolute right-2 sm:-right-12 top-1/2 -translate-y-1/2 text-stone-400 hover:text-gold-400 text-3xl focus:outline-none px-4 py-2 bg-black/40 sm:bg-transparent rounded-full">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+                <img id="lightbox-img" src="" alt="Showcase Preview" class="max-h-[70vh] max-w-full object-contain classical-border">
+            </div>
+            
+            <div class="mt-6 text-center max-w-2xl px-4">
+                <span id="lightbox-tag" class="text-gold-400 text-xs font-serif tracking-widest uppercase block"></span>
+                <h4 id="lightbox-title" class="text-white text-xl sm:text-2xl font-serif mt-1 font-bold"></h4>
+                <p id="lightbox-desc" class="text-stone-400 font-light text-xs sm:text-sm mt-2 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom elegant Toast alert -->
+    <div id="toast" class="fixed bottom-8 right-8 z-50 max-w-md w-full bg-burgundy-900 border border-gold-400 p-6 shadow-2xl hidden transition-all duration-300 translate-y-10 opacity-0 text-white">
+        <div class="flex items-start space-x-3">
+            <i class="fa-regular fa-circle-check text-gold-400 text-xl mt-0.5"></i>
+            <div>
+                <h4 class="font-serif font-bold text-gold-400" id="toast-title">递交成功 / Erfolgreich!</h4>
+                <p class="text-xs text-stone-300 mt-1" id="toast-desc">感谢您的申请！我们的秘书处会在2个工作日内与您取得联系。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t border-gold-500/10 font-light">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            
+            <!-- Branding -->
+            <div class="md:col-span-2">
+                <h4 class="font-serif text-gold-400 font-bold text-xl tracking-wide mb-4" id="footer-title">德国古典舞蹈协会</h4>
+                <p class="text-xs text-stone-500 font-serif tracking-widest uppercase mb-4">DEUTSCHER KLASSISCHER TANZVERBAND</p>
+                <p class="text-sm text-stone-400 leading-relaxed mb-6" id="footer-desc">
+                    古典舞蹈是一门用静穆表达崇高、用秩序传递感性的艺术。德国古典舞蹈协会（DKTV）常年开展古典、巴洛克与芭蕾舞剧目的复原教学、理论探讨和全德公益性巡回普及活动。
+                </p>
+                <!-- Social media icons -->
+                <div class="flex space-x-4 text-stone-500">
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-youtube text-lg"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-weixin text-lg"></i></a>
+                    <a href="#" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-facebook text-lg"></i></a>
+                </div>
+            </div>
+
+            <!-- Site links -->
+            <div>
+                <h5 class="font-serif text-white font-bold text-sm tracking-wider uppercase mb-4" data-i18n="footerNavHeader">快捷导航</h5>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#hero" class="hover:text-gold-400 transition-colors" data-i18n="navHome">首页</a></li>
+                    <li><a href="#about" class="hover:text-gold-400 transition-colors" data-i18n="navAbout">关于协会</a></li>
+                    <li><a href="#gallery" class="hover:text-gold-400 transition-colors" data-i18n="navGallery">照片橱窗</a></li>
+                    <li><a href="#events" class="hover:text-gold-400 transition-colors" data-i18n="navEvents">演出项目</a></li>
+                    <li><a href="#join" class="hover:text-gold-400 transition-colors" data-i18n="navJoin">加入我们</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact/Location info -->
+            <div>
+                <h5 class="font-serif text-white font-bold text-sm tracking-wider uppercase mb-4" data-i18n="footerContactHeader">联系我们</h5>
+                <ul class="space-y-3 text-sm text-stone-400">
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-location-dot mt-1 mr-3 text-gold-500"></i>
+                        <span>Marienstraße 12, 30171 Hannover, Germany</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-phone mr-3 text-gold-500"></i>
+                        <span>+49 (0) 511 789 456</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-envelope mr-3 text-gold-500"></i>
+                        <span>kontakt@klassischer-tanzverband.de</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Copyright Info -->
+        <div class="max-w-7xl mx-auto pt-8 border-t border-stone-800 text-center text-xs text-stone-600">
+            <p id="copyright">© 2026 德国古典舞蹈协会（DKTV）. 保留所有权利。 | Impressum & Datenschutz</p>
+        </div>
+    </footer>
+
+    <!-- Translation Dictionary and Core Logic Script -->
+    <script>
+        // Language state
+        let currentLang = 'zh';
+
+        // Translation Mapping
+        const translations = {
+            zh: {
+                brandTitle: "德国古典舞蹈协会",
+                brandSubtitle: "DEUTSCHER KLASSISCHER TANZVERBAND",
+                navHome: "首页",
+                navAbout: "关于协会",
+                navGallery: "照片橱窗",
+                navEvents: "演出项目",
+                navJoin: "加入我们",
+                heroSubtitle: "古典艺术 • 德意志殿堂",
+                heroTitle: "舞动古典之美<br><span class='gold-gradient-text'>承传世纪优雅</span>",
+                heroDesc: "我们致力于在德意志这片充满音乐与哲学积淀的土地上，保护、传承和弘扬古典舞蹈与芭蕾舞艺术。通过顶尖的艺术指导与舞台呈现，将优雅注入每一个灵魂。",
+                heroBtnGallery: "浏览照片橱窗",
+                heroBtnJoin: "加入申请",
+                scrollDown: "向下滚动",
+                aboutLabel: "传承 • 优雅 • 卓越",
+                aboutTitle: "关于德国古典舞蹈协会",
+                aboutP1: "德国古典舞蹈协会（Deutscher Klassischer Tanzverband）总部位于汉诺威，是一个凝聚顶尖编舞家、功勋舞者和学术研究者的国家级艺术团体。我们视古典舞为连接过去、现在与未来的崇高纽带，致力于为全德乃至全球的艺术爱好者建立一座通往殿堂级舞蹈艺术的桥梁。",
+                aboutP2: "在这里，巴洛克宫廷舞蹈的华丽仪式、浪漫主义芭蕾的轻盈超凡以及古典交响舞剧的恢弘磅礴均能得到最纯正的原貌重现与极具时代创意的复兴。我们不仅在剧院中上演璀璨剧目，更定期举办国际研讨会、大师班、以及中欧艺术互访项目。",
+                statEst: "创立年份",
+                statProductions: "年度演出",
+                statDancers: "注册名伶",
+                gallerySubtitle: "凝固优雅的时光",
+                galleryTitle: "艺术影像橱窗",
+                filterAll: "全部摄影",
+                filterBallet: "古典芭蕾",
+                filterHistoric: "历史宫廷舞",
+                filterBackstage: "幕后风采",
+                tagBallet: "古典芭蕾",
+                tagHistoric: "历史宫廷舞",
+                tagBackstage: "幕后风采",
+                pic1Title: "《吉赛尔》首演排练",
+                pic2Title: "凡尔赛之夜：巴洛克假面舞",
+                pic3Title: "后台瞬间：整理足尖鞋的少女",
+                pic4Title: "天鹅之死：极简与张力",
+                pic5Title: "德累斯顿宫廷群舞复演",
+                pic6Title: "微光走廊：临上场前的祈祷",
+                eventsSubtitle: "舞台与学术经典",
+                eventsTitle: "近期演出与大师班",
+                galaTag: "全德巡演",
+                event1Title: "《睡美人》古典复现巡回歌剧",
+                event1Time: "2026年9月15 - 10月20日",
+                event1Desc: "在汉诺威、柏林和慕尼黑等主流大剧院巡回演出。由皇家芭蕾舞团首席舞者领衔，搭配历史悠久的乐团交响伴奏，还原浪漫主义时期的戏剧美学高度。",
+                bookBtn: "立即订票 / 预留",
+                masterTag: "学术活动",
+                event2Title: "中德双边：巴洛克肢体律动大师班",
+                event2Time: "2026年11月5 - 8日",
+                event2Desc: "特邀多名欧洲知名古典编舞家及国内客座艺术家，亲临指导古典身体美学。名额极为有限，面向专业舞校学子及古典舞蹈高阶爱好者。",
+                applyBtn: "在线申请 / 审核",
+                joinSubtitle: "共享古典舞殿堂荣耀",
+                joinTitle: "加入我们或获取演出资讯",
+                formName: "姓名 / Name",
+                formEmail: "邮箱 / E-Mail",
+                formPurpose: "申请意向 / Purpose",
+                formOpt1: "申请协会注册会员 / Verein-Beitritt",
+                formOpt2: "《睡美人》预定购票 / Ticket-Buchung",
+                formOpt3: "学术大师班报名 / Masterclass-Anmeldung",
+                formOpt4: "商务与国际交流合作 / Kooperation",
+                formPhone: "电话 / Tel (Optional)",
+                formMessage: "留言 / Nachricht",
+                formSubmit: "递交申请 / ABSENDEN",
+                toastTitle: "递交成功 / SUCCESS",
+                toastDesc: "感谢您的申请！我们的秘书处会在2个工作日内与您取得联系。",
+                footerTitle: "德国古典舞蹈协会",
+                footerDesc: "古典舞蹈是一门用静穆表达崇高、用秩序传递感性的艺术。德国古典舞蹈协会（DKTV）常年开展古典、巴洛克与芭蕾舞剧目的复原教学、理论探讨和全德公益性巡回普及活动。",
+                footerNavHeader: "快捷导航",
+                footerContactHeader: "联系我们",
+                copyright: "© 2026 德国古典舞蹈协会（DKTV）. 保留所有权利。 | Impressum & Datenschutz"
+            },
+            de: {
+                brandTitle: "Deutscher Klassischer Tanzverband",
+                brandSubtitle: "VEREINIGUNG FÜR KLASSISCHEN TANZ IN DEUTSCHLAND",
+                navHome: "Startseite",
+                navAbout: "Über uns",
+                navGallery: "Fotogalerie",
+                navEvents: "Veranstaltungen",
+                navJoin: "Mitgliedschaft",
+                heroSubtitle: "Klassische Kunst • Deutsches Podium",
+                heroTitle: "Die Schönheit des Tanzes<br><span class='gold-gradient-text'>Die Eleganz bewahren</span>",
+                heroDesc: "Wir widmen uns dem Schutz, der Vererbung und der Förderung des klassischen Tanzes und des Balletts in Deutschland, einem Land voller Musik und Philosophie. Durch herausragende künstlerische Leitung füllen wir jede Seele mit Eleganz.",
+                heroBtnGallery: "Galerie ansehen",
+                heroBtnJoin: "Jetzt Bewerben",
+                scrollDown: "Scrollen",
+                aboutLabel: "Erbe • Eleganz • Exzellenz",
+                aboutTitle: "Über unseren Verband",
+                aboutP1: "Der Deutsche Klassische Tanzverband (DKTV) mit Sitz in Hannover ist eine hochrangige nationale Kunstorganisation, die Choreografen, Solotänzer und Akademiker vereint. Wir betrachten den klassischen Tanz als Brücke zwischen Gestern und Morgen und möchten allen Kunstliebhabern einen erlesenen Zugang eröffnen.",
+                aboutP2: "Bei uns erwachen das prachtvolle Zeremoniell barocker Hoftänze, die Schwebekraft romantischer Ballette sowie epische Meisterwerke zu neuem Leben. Neben glanzvollen Bühnenproduktionen organisieren wir internationale Symposien, Masterclasses und deutsch-chinesische Kulturaustauschprogramme.",
+                statEst: "Gegründet",
+                statProductions: "Aufführungen/Jahr",
+                statDancers: "Mitglieder",
+                gallerySubtitle: "Momente der Eleganz",
+                galleryTitle: "Unsere Fotogalerie",
+                filterAll: "Alle Fotos",
+                filterBallet: "Klassisches Ballett",
+                filterHistoric: "Historischer Tanz",
+                filterBackstage: "Hinter den Kulissen",
+                tagBallet: "Klassisches Ballett",
+                tagHistoric: "Historischer Tanz",
+                tagBackstage: "Backstage",
+                pic1Title: "Aufführungsprobe von »Giselle«",
+                pic2Title: "Nacht in Versailles: Barock-Maskenball",
+                pic3Title: "Hinter der Bühne: Vorbereitung der Spitzenschuhe",
+                pic4Title: "Sterbender Schwan: Minimalismus und Dynamik",
+                pic5Title: "Rekonstruktion des Dresdner Hoftanzes",
+                pic6Title: "Der letzte Moment im Korridor vor dem Auftritt",
+                eventsSubtitle: "Klassiker der Bühne & Akademie",
+                eventsTitle: "Aktuelle Produktionen & Masterclasses",
+                galaTag: "Deutschland-Tournee",
+                event1Title: "»Dornröschen« Klassische Opern-Tournee",
+                event1Time: "15. Sept. - 20. Okt. 2026",
+                event1Desc: "Gastspiele an den führenden Opernhäusern wie Hannover, Berlin und München. Präsentiert von Solisten des königlichen Balletts und orchestriert mit klassischer Ästhetik.",
+                bookBtn: "Tickets reservieren",
+                masterTag: "Akademie",
+                event2Title: "Sino-Deutsches Barock-Körperrhythmus Seminar",
+                event2Time: "5. - 8. November 2026",
+                event2Desc: "Gastprofessoren aus ganz Europa unterrichten klassische Körperästhetik. Plätze sind stark limitiert und richten sich an Fortgeschrittene und Profiler.",
+                applyBtn: "Online bewerben",
+                joinSubtitle: "Teilen Sie die Eleganz",
+                joinTitle: "Mitglied werden & Tickets anfragen",
+                formName: "Name",
+                formEmail: "E-Mail Address",
+                formPurpose: "Bewerbungszweck",
+                formOpt1: "Mitgliedschaft beantragen",
+                formOpt2: "»Dornröschen« Tickets",
+                formOpt3: "Masterclass Anmeldung",
+                formOpt4: "Kooperation & Kulturaustausch",
+                formPhone: "Telefon (Optional)",
+                formMessage: "Ihre Nachricht",
+                formSubmit: "Antrag absenden",
+                toastTitle: "Übermittelt!",
+                toastDesc: "Vielen Dank für Ihren Antrag. Unser Sekretariat wird sich innerhalb von 2 Werktagen mit Ihnen in Verbindung setzen.",
+                footerTitle: "Deutscher Klassischer Tanzverband",
+                footerDesc: "Der klassische Tanz ist die Kunst, Tiefe durch Stille und Emotion durch Disziplin auszudrücken. Der DKTV fördert klassischen Tanz, historische Hofchoreografien und bürgernahe Kunstvermittlung.",
+                footerNavHeader: "Navigation",
+                footerContactHeader: "Kontakt",
+                copyright: "© 2026 Deutscher Klassischer Tanzverband (DKTV). Alle Rechte vorbehalten. | Impressum & Datenschutz"
+            }
+        };
+
+        // Switch Language Function
+        function switchLanguage(lang) {
+            currentLang = lang;
+            
+            // Toggle Language Buttons Styling
+            const btnZh = document.getElementById('lang-btn-zh');
+            const btnDe = document.getElementById('lang-btn-de');
+            
+            if (lang === 'zh') {
+                btnZh.className = "px-3 py-1 rounded-full font-bold transition-all duration-300 bg-gold-500 text-burgundy-950";
+                btnDe.className = "px-3 py-1 rounded-full font-bold transition-all duration-300 text-stone-400 hover:text-white";
+                document.documentElement.lang = 'zh';
+            } else {
+                btnDe.className = "px-3 py-1 rounded-full font-bold transition-all duration-300 bg-gold-500 text-burgundy-950";
+                btnZh.className = "px-3 py-1 rounded-full font-bold transition-all duration-300 text-stone-400 hover:text-white";
+                document.documentElement.lang = 'de';
+            }
+
+            // Translate Static Elements by Data Attributes
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Translate Custom JS Driven Elements manually
+            document.getElementById('brand-title').innerText = translations[lang].brandTitle;
+            document.getElementById('brand-subtitle').innerText = translations[lang].brandSubtitle;
+            document.getElementById('hero-title').innerHTML = translations[lang].heroTitle;
+            document.getElementById('hero-desc').innerText = translations[lang].heroDesc;
+            document.getElementById('about-p1').innerText = translations[lang].aboutP1;
+            document.getElementById('about-p2').innerText = translations[lang].aboutP2;
+            document.getElementById('footer-title').innerText = translations[lang].footerTitle;
+            document.getElementById('footer-desc').innerText = translations[lang].footerDesc;
+            document.getElementById('copyright').innerText = translations[lang].copyright;
+
+            // Update placeholder on inputs dynamically
+            const formInputs = document.getElementById('contact-form').elements;
+            if (lang === 'zh') {
+                formInputs[0].placeholder = "姓名";
+                formInputs[1].placeholder = "邮箱";
+                formInputs[4].placeholder = "留言/备注说明";
+            } else {
+                formInputs[0].placeholder = "Z.B. Maria Weber";
+                formInputs[1].placeholder = "Z.B. maria.weber@mail.de";
+                formInputs[4].placeholder = "Ihre Nachricht an uns...";
+            }
+        }
+
+        // Gallery Data (Rich details for Lightbox)
+        const galleryData = [
+            {
+                url: "https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&q=80&w=1200",
+                category_zh: "古典芭蕾",
+                category_de: "Klassisches Ballett",
+                title_zh: "《吉赛尔》首演排练",
+                title_de: "Aufführungsprobe von »Giselle«",
+                desc_zh: "捕捉于汉诺威国立歌剧院后台。第一幕中农家少女吉赛尔的心碎与凄美，在此次排练中被完美还原，展示了舞者无可挑剔的平衡张力。",
+                desc_de: "Aufgenommen in den Kulissen der Staatsoper Hannover. Der zerbrechliche Geist von Giselle im ersten Akt wurde meisterhaft und voller Hingabe interpretiert."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=1200",
+                category_zh: "历史宫廷舞",
+                category_de: "Historischer Tanz",
+                title_zh: "凡尔赛之夜：巴洛克假面舞",
+                title_de: "Nacht in Versailles: Barock-Maskenball",
+                desc_zh: "本会受邀于中德文化交流演出中复原的18世纪经典假面舞会。华丽的裙撑与繁复的宫廷礼仪完美重塑了当年凡尔赛宫廷的显赫风貌。",
+                desc_de: "Vom Verband rekonstruierter Maskenball des 18. Jahrhunderts. Die Reifröcke und raffinierten Etiketten fangen den aristokratischen Geist der Epoche ein."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=1200",
+                category_zh: "幕后风采",
+                category_de: "Hinter den Kulissen",
+                title_zh: "后台瞬间：整理足尖鞋的少女",
+                title_de: "Vorbereitung der Spitzenschuhe",
+                desc_zh: "古典舞的华丽背后，是无数次枯燥坚韧的练习。舞伴在登场前静静整理丝带，每一个折角、每一次绑缚都是对完美的极度追求。",
+                desc_de: "Hinter dem Glanz der Bühne verbergen sich endlose Stunden harter Arbeit. Die Ballerina schnürt ihre Seidenbänder sorgfältig vor dem großen Auftritt."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=1200",
+                category_zh: "古典芭蕾",
+                category_de: "Klassisches Ballett",
+                title_zh: "天鹅之死：极简与张力",
+                title_de: "Sterbender Schwan: Dynamik",
+                desc_zh: "经典大作《天鹅之死》现场记录，极简的冷光完美雕刻出白天鹅将死时的颤动与不屈，展示了古典舞的肢体控制极限。",
+                desc_de: "Eine dramatische Inszenierung des »Sterbenden Schwans«. Der fokussierte Lichtstrahl formt die feinen und emotionalen Nuancen der Interpretation."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&q=80&w=1200",
+                category_zh: "历史宫廷舞",
+                category_de: "Historischer Tanz",
+                title_zh: "德累斯顿宫廷群舞复演",
+                title_de: "Dresdner Hoftanz Rekonstruktion",
+                desc_zh: "在德累斯顿茨温格宫内庭进行的巴洛克时代复古复原。男女舞者通过严格对称的几何编排，展现了古典时代对秩序与神性和谐的极高赞美。",
+                desc_de: "Eine originalgetreue Rekonstruktion im Dresdner Zwinger. Symmetrische Muster spiegeln das zeitgenössische Streben nach göttlicher Harmonie wider."
+            },
+            {
+                url: "https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&q=80&w=1200",
+                category_zh: "幕后风采",
+                category_de: "Hinter den Kulissen",
+                title_zh: "微光走廊：临上场前的祈祷",
+                title_de: "Der letzte Moment im Korridor",
+                desc_zh: "在剧院的昏暗候场走廊里，领舞员作最后的心理调整。古典舞台的庄严不容许哪怕半寸的微小偏差，这是一种仪式般的内心沉静。",
+                desc_de: "Stille Fokussierung im dämmrigen Gang kurz vor dem Gongschlag. Klassischer Tanz verlangt absolute Perfektion und vollkommene innere Ruhe."
+            }
+        ];
+
+        let activeIndex = 0;
+
+        // Open Lightbox
+        function openLightbox(index) {
+            activeIndex = index;
+            const item = galleryData[index];
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const tag = document.getElementById('lightbox-tag');
+            const title = document.getElementById('lightbox-title');
+            const desc = document.getElementById('lightbox-desc');
+
+            img.src = item.url;
+            if (currentLang === 'zh') {
+                tag.innerText = item.category_zh;
+                title.innerText = item.title_zh;
+                desc.innerText = item.desc_zh;
+            } else {
+                tag.innerText = item.category_de;
+                title.innerText = item.title_de;
+                desc.innerText = item.desc_de;
+            }
+
+            lightbox.classList.remove('hidden');
+            setTimeout(() => {
+                lightbox.classList.add('opacity-100');
+                lightbox.classList.remove('opacity-0');
+            }, 50);
+        }
+
+        // Close Lightbox
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('opacity-0');
+            lightbox.classList.remove('opacity-100');
+            setTimeout(() => {
+                lightbox.classList.add('hidden');
+            }, 300);
+        }
+
+        // Navigate Lightbox
+        function nextImage() {
+            activeIndex = (activeIndex + 1) % galleryData.length;
+            openLightbox(activeIndex);
+        }
+
+        function prevImage() {
+            activeIndex = (activeIndex - 1 + galleryData.length) % galleryData.length;
+            openLightbox(activeIndex);
+        }
+
+        // Keyboard support for Lightbox
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('hidden')) return;
+
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Filter Gallery items
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            
+            // Highlight active button
+            const buttons = ['all', 'ballet', 'historic', 'backstage'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`filter-${btn}`);
+                if (btn === category) {
+                    el.className = "px-5 py-2 border border-gold-400 text-gold-400 bg-gold-400/10 transition-all duration-300";
+                } else {
+                    el.className = "px-5 py-2 border border-stone-700 hover:border-gold-400 hover:text-gold-400 transition-all duration-300 text-stone-400";
+                }
+            });
+
+            // Filter cards
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 50);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 200);
+                }
+            });
+        }
+
+        // Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Custom Elegant Toast System (No alert)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const toast = document.getElementById('toast');
+            const toastTitle = document.getElementById('toast-title');
+            const toastDesc = document.getElementById('toast-desc');
+
+            if (currentLang === 'zh') {
+                toastTitle.innerText = translations.zh.toastTitle;
+                toastDesc.innerText = translations.zh.toastDesc;
+            } else {
+                toastTitle.innerText = translations.de.toastTitle;
+                toastDesc.innerText = translations.de.toastDesc;
+            }
+
+            // Animate Toast in
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+            }, 50);
+
+            // Clear inputs
+            document.getElementById('contact-form').reset();
+
+            // Animate Toast out
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
