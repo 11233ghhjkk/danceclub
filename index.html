@@ -81,6 +81,33 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        /* 过往活动动态橱窗：横向自动滚动条 */
+        @keyframes past-events-marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .past-marquee-inner {
+            display: flex;
+            width: max-content;
+            animation: past-events-marquee 45s linear infinite;
+        }
+        .past-marquee-wrap:hover .past-marquee-inner {
+            animation-play-state: paused;
+        }
+        .past-slide {
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .past-slide.hidden-slide {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+        }
+        .past-dot.active {
+            background-color: #c5953b;
+            width: 1.5rem;
+        }
     </style>
 </head>
 <body class="bg-ivory-100 text-stone-800 font-sans selection:bg-burgundy-800 selection:text-white">
@@ -105,6 +132,7 @@
                     <a href="#hero" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navHome">首页</a>
                     <a href="#about" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navAbout">关于协会</a>
                     <a href="#gallery" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navGallery">照片橱窗</a>
+                    <a href="#past-events" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navPastEvents">过往活动</a>
                     <a href="#events" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navEvents">演出项目</a>
                     <a href="#join" class="hover:text-gold-400 transition-colors duration-200" data-i18n="navJoin">加入我们</a>
                 </div>
@@ -130,6 +158,7 @@
             <a href="#hero" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navHome" onclick="toggleMobileMenu()">首页</a>
             <a href="#about" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navAbout" onclick="toggleMobileMenu()">关于协会</a>
             <a href="#gallery" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navGallery" onclick="toggleMobileMenu()">照片橱窗</a>
+            <a href="#past-events" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navPastEvents" onclick="toggleMobileMenu()">过往活动</a>
             <a href="#events" class="block text-ivory-100 hover:text-gold-400 py-2 border-b border-burgundy-900" data-i18n="navEvents" onclick="toggleMobileMenu()">演出项目</a>
             <a href="#join" class="block text-ivory-100 hover:text-gold-400 py-2" data-i18n="navJoin" onclick="toggleMobileMenu()">加入我们</a>
         </div>
@@ -337,6 +366,61 @@
         </div>
     </section>
 
+    <!-- 过往活动动态橱窗：主轮播 + 底部自动滚动条 -->
+    <section id="past-events" class="py-24 bg-ivory-100 relative overflow-hidden border-y border-gold-500/10">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-burgundy-800/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-gold-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-burgundy-700 font-serif tracking-widest uppercase text-xs" data-i18n="pastSubtitle">岁月留痕 · 精彩回眸</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-bold text-burgundy-800 mt-2" data-i18n="pastTitle">过往活动动态橱窗</h3>
+                    <div class="w-20 h-[1.5px] bg-gold-500 mt-4"></div>
+                    <p class="text-stone-600 font-light text-sm mt-4 max-w-xl" data-i18n="pastDesc">回顾协会近年来在全德各地举办的古典舞盛典、大师班与文化交流活动。橱窗每数秒自动切换，鼠标悬停可暂停浏览。</p>
+                </div>
+                <!-- 按年份筛选 -->
+                <div class="flex flex-wrap gap-2 font-serif text-xs tracking-wider" id="past-year-filters">
+                    <button type="button" onclick="filterPastEvents('all')" data-year="all" class="past-year-btn px-4 py-2 border border-gold-500 text-gold-600 bg-gold-100 transition-all" data-i18n="pastFilterAll">全部年份</button>
+                    <button type="button" onclick="filterPastEvents(2026)" data-year="2026" class="past-year-btn px-4 py-2 border border-stone-300 text-stone-500 hover:border-gold-400 transition-all">2026</button>
+                    <button type="button" onclick="filterPastEvents(2025)" data-year="2025" class="past-year-btn px-4 py-2 border border-stone-300 text-stone-500 hover:border-gold-400 transition-all">2025</button>
+                    <button type="button" onclick="filterPastEvents(2024)" data-year="2024" class="past-year-btn px-4 py-2 border border-stone-300 text-stone-500 hover:border-gold-400 transition-all">2024</button>
+                </div>
+            </div>
+
+            <!-- 主展示区：大图 + 文案（由 JS 根据数据渲染） -->
+            <div class="relative min-h-[420px] mb-10" id="past-featured-wrap"
+                 onmouseenter="pausePastCarousel()" onmouseleave="resumePastCarousel()">
+                <div id="past-slides-container" class="relative">
+                    <!-- 幻灯片由 renderPastEvents() 动态插入 -->
+                </div>
+                <button type="button" onclick="prevPastSlide()" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-burgundy-900/80 border border-gold-500/40 text-gold-400 hover:bg-burgundy-800 transition-colors" aria-label="Previous">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="nextPastSlide()" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-burgundy-900/80 border border-gold-500/40 text-gold-400 hover:bg-burgundy-800 transition-colors" aria-label="Next">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20" id="past-dots"></div>
+            </div>
+
+            <!-- 底部动态滚动橱窗条（无限循环） -->
+            <div class="past-marquee-wrap overflow-hidden border border-gold-500/20 bg-white/60 classical-border py-4"
+                 onmouseenter="pausePastMarquee()" onmouseleave="resumePastMarquee()">
+                <p class="text-center text-[10px] font-serif tracking-[0.3em] text-burgundy-700 uppercase mb-3" data-i18n="pastMarqueeLabel">活动掠影 · 自动滚动</p>
+                <div class="overflow-hidden">
+                    <div class="past-marquee-inner" id="past-marquee-track">
+                        <!-- 滚动卡片由 JS 渲染（内容复制两份以实现无缝循环） -->
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-xs text-stone-500 mt-6 font-light">
+                <i class="fa-solid fa-circle-info text-gold-500 mr-1"></i>
+                <span data-i18n="pastHint">点击滚动条中的活动卡片可快速切换上方主橱窗</span>
+            </p>
+        </div>
+    </section>
+
     <!-- Classical Events / Masters Section -->
     <section id="events" class="py-24 bg-ivory-50 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
@@ -505,6 +589,7 @@
                     <li><a href="#hero" class="hover:text-gold-400 transition-colors" data-i18n="navHome">首页</a></li>
                     <li><a href="#about" class="hover:text-gold-400 transition-colors" data-i18n="navAbout">关于协会</a></li>
                     <li><a href="#gallery" class="hover:text-gold-400 transition-colors" data-i18n="navGallery">照片橱窗</a></li>
+                    <li><a href="#past-events" class="hover:text-gold-400 transition-colors" data-i18n="navPastEvents">过往活动</a></li>
                     <li><a href="#events" class="hover:text-gold-400 transition-colors" data-i18n="navEvents">演出项目</a></li>
                     <li><a href="#join" class="hover:text-gold-400 transition-colors" data-i18n="navJoin">加入我们</a></li>
                 </ul>
@@ -550,6 +635,7 @@
                 navHome: "首页",
                 navAbout: "关于协会",
                 navGallery: "照片橱窗",
+                navPastEvents: "过往活动",
                 navEvents: "演出项目",
                 navJoin: "加入我们",
                 heroSubtitle: "古典艺术 • 德意志殿堂",
@@ -580,6 +666,16 @@
                 pic4Title: "天鹅之死：极简与张力",
                 pic5Title: "德累斯顿宫廷群舞复演",
                 pic6Title: "微光走廊：临上场前的祈祷",
+                pastSubtitle: "岁月留痕 · 精彩回眸",
+                pastTitle: "过往活动动态橱窗",
+                pastDesc: "回顾协会近年来在全德各地举办的古典舞盛典、大师班与文化交流活动。橱窗每数秒自动切换，鼠标悬停可暂停浏览。",
+                pastFilterAll: "全部年份",
+                pastMarqueeLabel: "活动掠影 · 自动滚动",
+                pastHint: "点击滚动条中的活动卡片可快速切换上方主橱窗",
+                pastTagGala: "盛典演出",
+                pastTagMaster: "大师班",
+                pastTagOutreach: "公益巡演",
+                pastTagExchange: "文化交流",
                 eventsSubtitle: "舞台与学术经典",
                 eventsTitle: "近期演出与大师班",
                 galaTag: "全德巡演",
@@ -618,6 +714,7 @@
                 navHome: "Startseite",
                 navAbout: "Über uns",
                 navGallery: "Fotogalerie",
+                navPastEvents: "Vergangene Events",
                 navEvents: "Veranstaltungen",
                 navJoin: "Mitgliedschaft",
                 heroSubtitle: "Klassische Kunst • Deutsches Podium",
@@ -648,6 +745,16 @@
                 pic4Title: "Sterbender Schwan: Minimalismus und Dynamik",
                 pic5Title: "Rekonstruktion des Dresdner Hoftanzes",
                 pic6Title: "Der letzte Moment im Korridor vor dem Auftritt",
+                pastSubtitle: "Rückblick · Bewegte Momente",
+                pastTitle: "Schaufenster vergangener Veranstaltungen",
+                pastDesc: "Ein dynamischer Rückblick auf Galas, Masterclasses und Kulturprojekte in ganz Deutschland. Die Vitrine wechselt automatisch — bei Mouseover pausiert sie.",
+                pastFilterAll: "Alle Jahre",
+                pastMarqueeLabel: "Event-Impressionen · Auto-Scroll",
+                pastHint: "Klicken Sie auf eine Karte in der Laufband-Leiste, um die Hauptansicht zu wechseln",
+                pastTagGala: "Gala",
+                pastTagMaster: "Masterclass",
+                pastTagOutreach: "Tournee",
+                pastTagExchange: "Kulturaustausch",
                 eventsSubtitle: "Klassiker der Bühne & Akademie",
                 eventsTitle: "Aktuelle Produktionen & Masterclasses",
                 galaTag: "Deutschland-Tournee",
@@ -718,6 +825,9 @@
             document.getElementById('footer-title').innerText = translations[lang].footerTitle;
             document.getElementById('footer-desc').innerText = translations[lang].footerDesc;
             document.getElementById('copyright').innerText = translations[lang].copyright;
+
+            // 切换语言时刷新过往活动橱窗文案
+            renderPastEvents();
 
             // Update placeholder on inputs dynamically
             const formInputs = document.getElementById('contact-form').elements;
@@ -791,6 +901,225 @@
         ];
 
         let activeIndex = 0;
+
+        // ========== 过往活动数据与动态橱窗逻辑 ==========
+        const pastEventsData = [
+            {
+                year: 2026,
+                type: "gala",
+                image: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&q=80&w=1200",
+                title_zh: "法兰克福老歌剧院 · 新春古典芭蕾盛典",
+                title_de: "Neujahrsgala im Alten Opernhaus Frankfurt",
+                date_zh: "2026年1月18日",
+                date_de: "18. Januar 2026",
+                loc_zh: "法兰克福 · 老歌剧院",
+                loc_de: "Frankfurt am Main · Alte Oper",
+                desc_zh: "协会联合莱茵河畔多家舞校，呈现《胡桃夹子》选段与巴洛克宫廷舞联排。全场逾八百名观众，创下协会单场观演人数新高。",
+                desc_de: "Gemeinsam mit Partnern aus dem Rhein-Main-Gebiet präsentierten wir Auszüge aus »Nussknacker« und barocke Hofchoreografien vor über 800 Zuschauern."
+            },
+            {
+                year: 2025,
+                type: "master",
+                image: "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&q=80&w=1200",
+                title_zh: "柏林国家歌剧院 · 浪漫主义大师班周",
+                title_de: "Romantik-Masterclass-Woche an der Staatsoper Berlin",
+                date_zh: "2025年11月2–8日",
+                date_de: "2.–8. November 2025",
+                loc_zh: "柏林 · 国家歌剧院排练厅",
+                loc_de: "Berlin · Staatsoper Probebühne",
+                desc_zh: "特邀前巴黎歌剧院首席指导足尖技巧与舞台表现力，三十余名学员完成结业汇报，获德国舞蹈理事会观摩认证。",
+                desc_de: "Eine ehemalige Primaballerina der Opéra de Paris leitete Spitzentechnik und Bühnenpräsenz — 30 Teilnehmer schlossen mit einem zertifizierten Abschlusskonzert ab."
+            },
+            {
+                year: 2025,
+                type: "exchange",
+                image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&q=80&w=1200",
+                title_zh: "慕尼黑中德文化周 · 宫廷舞复原展演",
+                title_de: "Sino-Deutsche Kulturwoche München — Hoftanz",
+                date_zh: "2025年6月14日",
+                date_de: "14. Juni 2025",
+                loc_zh: "慕尼黑 · 宁芬堡宫侧厅",
+                loc_de: "München · Schloss Nymphenburg",
+                desc_zh: "在巴洛克宫殿内复原十八世纪小步舞与波兰舞，中德舞者同台，吸引多家媒体专题报道。",
+                desc_de: "Rekonstruktion von Menuett und Polonaise im barocken Schloss — deutsch-chinesische Tänzer auf einer Bühne, breit medial aufgenommen."
+            },
+            {
+                year: 2025,
+                type: "outreach",
+                image: "https://images.unsplash.com/photo-1518834107812-67b0b7c58434?auto=format&fit=crop&q=80&w=1200",
+                title_zh: "全德公益巡演 · 《吉赛尔》校园版",
+                title_de: "Benefiz-Tournee »Giselle« — Schulversion",
+                date_zh: "2025年3月–5月",
+                date_de: "März–Mai 2025",
+                loc_zh: "汉诺威 · 杜塞尔多夫 · 莱比锡",
+                loc_de: "Hannover · Düsseldorf · Leipzig",
+                desc_zh: "面向青少年开展古典舞普及，累计十二场校园演出，近三千名学生现场观摩并参与互动工作坊。",
+                desc_de: "Zwölf Schulaufführungen erreichten fast 3000 Schüler — mit Workshops zur Einführung in die klassische Tanzästhetik."
+            },
+            {
+                year: 2024,
+                type: "gala",
+                image: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&q=80&w=1200",
+                title_zh: "德累斯顿茨温格宫 · 圣诞芭蕾之夜",
+                title_de: "Weihnachts-Ballettnacht im Dresdner Zwinger",
+                date_zh: "2024年12月20日",
+                date_de: "20. Dezember 2024",
+                loc_zh: "德累斯顿 · 茨温格宫庭院",
+                loc_de: "Dresden · Zwingerhof",
+                desc_zh: "露天古典芭蕾与室内宫廷舞双场呈现，配合现场弦乐四重奏，成为协会年度最受好评的冬季项目。",
+                desc_de: "Open-Air-Ballett und barocker Hoftanz mit Streichquartett — unser meistgelobtes Winterprojekt 2024."
+            },
+            {
+                year: 2024,
+                type: "master",
+                image: "https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&q=80&w=1200",
+                title_zh: "汉堡易北爱乐厅 · 形体与呼吸工作坊",
+                title_de: "Körper & Atem — Workshop in der Elbphilharmonie",
+                date_zh: "2024年9月7日",
+                date_de: "7. September 2024",
+                loc_zh: "汉堡 · 易北爱乐厅教育中心",
+                loc_de: "Hamburg · Elbphilharmonie Education",
+                desc_zh: "聚焦古典舞呼吸与线条延展，面向成人初学者与舞蹈教师，名额两日内报满。",
+                desc_de: "Fokus auf Atemführung und Linienführung — für Erwachsene und Tanzpädagogen, binnen zwei Tagen ausgebucht."
+            }
+        ];
+
+        let pastFilteredData = [...pastEventsData];
+        let pastSlideIndex = 0;
+        let pastAutoTimer = null;
+        let pastYearFilter = 'all';
+
+        function getPastTypeLabel(type) {
+            const map = {
+                gala: { zh: translations.zh.pastTagGala, de: translations.de.pastTagGala },
+                master: { zh: translations.zh.pastTagMaster, de: translations.de.pastTagMaster },
+                outreach: { zh: translations.zh.pastTagOutreach, de: translations.de.pastTagOutreach },
+                exchange: { zh: translations.zh.pastTagExchange, de: translations.de.pastTagExchange }
+            };
+            return map[type] ? map[type][currentLang] : type;
+        }
+
+        function renderPastEvents() {
+            const container = document.getElementById('past-slides-container');
+            const dots = document.getElementById('past-dots');
+            const marquee = document.getElementById('past-marquee-track');
+            if (!container || pastFilteredData.length === 0) return;
+
+            if (pastSlideIndex >= pastFilteredData.length) pastSlideIndex = 0;
+
+            container.innerHTML = pastFilteredData.map((item, i) => `
+                <article class="past-slide grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white shadow-xl classical-border overflow-hidden ${i === pastSlideIndex ? '' : 'hidden-slide'}" data-past-index="${i}">
+                    <div class="relative h-64 lg:h-auto min-h-[280px] overflow-hidden">
+                        <img src="${item.image}" alt="" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-burgundy-900/90 text-gold-400 text-[10px] font-serif tracking-widest uppercase px-3 py-1 border border-gold-500/30">${getPastTypeLabel(item.type)}</span>
+                    </div>
+                    <div class="p-8 lg:p-10 flex flex-col justify-center bg-gradient-to-br from-white to-ivory-100">
+                        <p class="text-gold-600 font-serif text-xs tracking-widest mb-2"><i class="fa-regular fa-calendar mr-2"></i>${currentLang === 'zh' ? item.date_zh : item.date_de}</p>
+                        <h4 class="font-serif text-2xl font-bold text-burgundy-900 mb-2">${currentLang === 'zh' ? item.title_zh : item.title_de}</h4>
+                        <p class="text-xs text-stone-500 mb-4"><i class="fa-solid fa-location-dot text-gold-500 mr-1"></i>${currentLang === 'zh' ? item.loc_zh : item.loc_de}</p>
+                        <p class="text-sm text-stone-600 font-light leading-relaxed">${currentLang === 'zh' ? item.desc_zh : item.desc_de}</p>
+                    </div>
+                </article>
+            `).join('');
+
+            dots.innerHTML = pastFilteredData.map((_, i) => `
+                <button type="button" onclick="goToPastSlide(${i})" class="past-dot h-2 rounded-full bg-stone-300 transition-all duration-300 ${i === pastSlideIndex ? 'active' : 'w-2'}" aria-label="Slide ${i + 1}"></button>
+            `).join('');
+
+            const marqueeCard = (item, idx) => `
+                <button type="button" onclick="goToPastSlide(${idx})" class="flex-shrink-0 w-56 mx-3 group text-left focus:outline-none">
+                    <div class="h-28 overflow-hidden border border-gold-500/20 group-hover:border-gold-500 transition-colors">
+                        <img src="${item.image}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <p class="font-serif text-xs text-burgundy-800 mt-2 line-clamp-1 group-hover:text-gold-600">${currentLang === 'zh' ? item.title_zh : item.title_de}</p>
+                    <p class="text-[10px] text-stone-500">${currentLang === 'zh' ? item.date_zh : item.date_de}</p>
+                </button>
+            `;
+            const cards = pastFilteredData.map((item, i) => marqueeCard(item, i)).join('');
+            marquee.innerHTML = cards + cards;
+        }
+
+        function showPastSlide(index) {
+            if (pastFilteredData.length === 0) return;
+            pastSlideIndex = (index + pastFilteredData.length) % pastFilteredData.length;
+            const slides = document.querySelectorAll('.past-slide');
+            slides.forEach((el, i) => {
+                el.classList.toggle('hidden-slide', i !== pastSlideIndex);
+            });
+            document.querySelectorAll('.past-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === pastSlideIndex);
+                dot.classList.toggle('w-2', i !== pastSlideIndex);
+            });
+        }
+
+        function nextPastSlide() {
+            showPastSlide(pastSlideIndex + 1);
+            resetPastAutoPlay();
+        }
+
+        function prevPastSlide() {
+            showPastSlide(pastSlideIndex - 1);
+            resetPastAutoPlay();
+        }
+
+        function goToPastSlide(index) {
+            showPastSlide(index);
+            resetPastAutoPlay();
+        }
+
+        function filterPastEvents(year) {
+            pastYearFilter = year;
+            pastFilteredData = year === 'all'
+                ? [...pastEventsData]
+                : pastEventsData.filter(e => e.year === year);
+            pastSlideIndex = 0;
+
+            document.querySelectorAll('.past-year-btn').forEach(btn => {
+                const y = btn.getAttribute('data-year');
+                const active = String(y) === String(year);
+                btn.className = active
+                    ? 'past-year-btn px-4 py-2 border border-gold-500 text-gold-600 bg-gold-100 transition-all'
+                    : 'past-year-btn px-4 py-2 border border-stone-300 text-stone-500 hover:border-gold-400 transition-all';
+            });
+
+            renderPastEvents();
+            resetPastAutoPlay();
+        }
+
+        function startPastAutoPlay() {
+            clearInterval(pastAutoTimer);
+            pastAutoTimer = setInterval(() => {
+                if (pastFilteredData.length > 1) nextPastSlide();
+            }, 5500);
+        }
+
+        function resetPastAutoPlay() {
+            clearInterval(pastAutoTimer);
+            startPastAutoPlay();
+        }
+
+        function pausePastCarousel() {
+            clearInterval(pastAutoTimer);
+        }
+
+        function resumePastCarousel() {
+            startPastAutoPlay();
+        }
+
+        function pausePastMarquee() {
+            const inner = document.querySelector('.past-marquee-inner');
+            if (inner) inner.style.animationPlayState = 'paused';
+        }
+
+        function resumePastMarquee() {
+            const inner = document.querySelector('.past-marquee-inner');
+            if (inner) inner.style.animationPlayState = 'running';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPastEvents();
+            startPastAutoPlay();
+        });
 
         // Open Lightbox
         function openLightbox(index) {
